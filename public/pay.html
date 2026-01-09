@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Payment </title>
+<style>
+    #fullscreen-modal {
+        display: none; /* Mặc định ẩn */
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        z-index: 9999;
+    }
+    .container {
+        display: flex;
+        height: 100vh; width: 100vw;
+    }
+    table {
+        width: 100%; height: 100%;
+        border-collapse: collapse;
+        border: 10vh solid rgba(255, 255, 255, 0.2); 
+        box-sizing: border-box;
+    }
+    td {
+        background-color: #121212;
+        color: white;
+        text-align: center;
+        font-family: Arial, sans-serif;
+        backdrop-filter: blur(10px);
+    }
+    .close-btn {
+        margin-top: 20px;
+        padding: 10px 20px;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+    <div id="fullscreen-modal">
+    <div class="container">
+        <table>
+            <tr>
+                <td>
+                    <h1 id="modal-title">NỘI DUNG</h1>
+                    <div id="modal-desc">Thông tin chi tiết sản phẩm</div>
+                    <button class="close-btn" onclick="closeModal()">ĐÓNG</button>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>
