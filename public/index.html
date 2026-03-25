@@ -2,594 +2,179 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Đáp ứng trên thiết bị di động -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <title>Addikt - Sartorial Rock</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
 </head>
-
-
 <body>
 
-
-  <header class="navbar">
-    <nav class="menu-search">
-        <button class="menu-btn">
-          <i class="fa-solid fa-bars"></i>  <!-- menu-->
-        </button>
-
-        <button class="search-btn">
-          <i class="fa-solid fa-magnifying-glass"></i> <!-- Tìm kiếm-->
-        </button>
-                             <!-- Thanh tìm kiếm -->
-                         <section class="search-section">
-                            <input type="text" id="searchInput" placeholder="Tìm sản phẩm...">
-                            <!-- <div id="searchResults" class="search-results"></div> -->
-                                
-                            <div class="header__search-history">
-                    <h3 class="header__search-history-heading"> Lịch sử tìm kiếm</h3>
-                    <ul class="header__search-history-list">
-
-                        <li class="header__search-history-item">
-                            <a href=""> Blazer Addikt</a>
-                        </li>
-                        <li class="header__search-history-item">
-                            <a href=""> Đồng hồ Curnon</a>
-                        </li>
-
-                    </ul>
-                </div>
-                          </section>
-    </nav>
-
-          <div class="logo">Addikt</div>
-    
-    <nav class="user">
-      <button class="cart-btn">
-        <i class="fa-regular fa-heart"></i>  
-      </button>
-
-      <button class="login-btn">
-        <i class="fa-regular fa-circle-user" onclick="window.location.href='login.html'"></i>
-      </button>
-    </nav>
-
-  </header>
-
-
-  
-  <div class="header-image">
-
-    <div class="nav-wrapper">
-      <!-- Side / hidden nav: collapsed to ~3-5px, expands on hover or click -->
-      <div class="side-nav" id="sideNav" aria-hidden="true">
-        <!-- small toggle element (visible/clickable on touch); left empty so user can style icon later -->
-        <div class="toggle-wrapper">
-          <button class="side-nav-toggle" aria-label="Open navigation"><i></i></button>
-        </div>
-
-        <nav class="side-nav-inner" role="navigation">
-          <ul class="nav-links">
-            <li><a href="#"> <i class="fa-solid fa-tags"></i> <span>Bộ sưu tập</span></a></li>
-            <li><a href="#"> <i class="fa-solid fa-shirt"></i> <span>Sản phẩm</span></a></li>
-            <li><a href="#"> <i class="fa-solid fa-headset"></i> <span>Liên hệ</span></a></li>
-            <li><a href="#"> <i class="fa-solid fa-universal-access"></i> <span>Connect Social-Network</span></a></li>
+  <!-- HEADER (glass) -->
+  <header class="navbar glass" id="mainNavbar">
+  <div class="navbar-full" id="navbarFull">
+    <div class="menu-search">
+      <button class="menu-btn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      <button class="search-btn" aria-label="Tìm kiếm"><i class="fa-solid fa-magnifying-glass"></i></button>
+      <div class="search-section">
+        <input type="text" id="searchInput" placeholder="Tìm sản phẩm...">
+        <div class="header__search-history">
+          <h3 class="header__search-history-heading">Lịch sử tìm kiếm</h3>
+          <ul class="header__search-history-list">
+            <li class="header__search-history-item"><a href="#">Blazer Addikt</a></li>
+            <li class="header__search-history-item"><a href="#">Đồng hồ Curnon</a></li>
           </ul>
-        </nav>
+        </div>
+        <div id="searchResults" class="search-results"></div>
       </div>
     </div>
-    
+
+    <div class="logo">Addikt</div>
+
+    <div class="user">
+      <button class="cart-btn" id="cartIcon" aria-label="Giỏ hàng"><i class="fa-regular fa-heart"></i></button>
+      <button class="login-btn" aria-label="Đăng nhập" onclick="window.location.href='login.html'"><i class="fa-regular fa-circle-user"></i></button>
+    </div>
+  </div>
+
+  <!-- Trạng thái thu gọn (chỉ logo) -->
+  <div class="navbar-compact" id="navbarCompact" style="display: none;">
+    <div class="logo compact-logo">Addikt</div>
+  </div>
+</header>
+
+  <!-- SIDE NAV (glass, off-canvas) -->
+  <div class="side-nav" id="sideNav">
+    <nav class="side-nav-inner">
+      <ul class="nav-links">
+        <li><a href="#"><i class="fa-solid fa-tags"></i> <span>Bộ sưu tập</span></a></li>
+        <li><a href="#"><i class="fa-solid fa-shirt"></i> <span>Sản phẩm</span></a></li>
+        <li><a href="#"><i class="fa-solid fa-headset"></i> <span>Liên hệ</span></a></li>
+        <li><a href="#"><i class="fa-solid fa-universal-access"></i> <span>Connect Social-Network</span></a></li>
+        <li><a href="#" id="paymentNavBtn"><i class="fa-brands fa-cash-app"></i> <span>Thanh toán</span></a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- BANNER -->
+  <div class="header-image">
     <img src="img/head_back.jpg" alt="Banner Addikt">
   </div>
 
-  
-
   <main>
     <section class="hero">
-      <h4> Khám phá các thiết kế của Addikt</h4>
-      <h2> Best seller </h2>
-        
+      <h4>Khám phá các thiết kế của Addikt</h4>
+      <h2>Best seller</h2>
     </section>
 
     <section class="categories">
-    <img src="img/vest-6x1.jpg" alt="Vest">
-    <img src="img/Flared-bl.jpg" alt="Flared">
-    <img src="img/Addikt White Gallant Shirt1.jpg" alt="Sơ mi">
-    <img src="img/coat.jpg" alt="Coat">
-    <img src="img/gile.jpg" alt="Gile">
-    <img src="img/full-charming.jpg" alt="Charming">
-
+      <img src="img/vest-6x1.jpg" alt="Vest">
+      <img src="img/Flared-bl.jpg" alt="Flared">
+      <img src="img/Addikt White Gallant Shirt1.jpg" alt="Sơ mi">
+      <img src="img/coat.jpg" alt="Coat">
+      <img src="img/gile.jpg" alt="Gile">
+      <img src="img/full-charming.jpg" alt="Charming">
     </section>
 
     <section class="featured">
-
-        <h2>Classic menswear but Rock!</h2>
-
-      <!-- <div class="featured-image">
-        <img src="img/bagr3.jpg" alt="Background">
-      </div> -->
-
- <!-- <p><i class="fa-solid fa-circle-exclamation" style="color: #b90101;"></i> CẢNH BÁO <i class="fa-solid fa-circle-exclamation" style="color: #b90101;"></i> </p> <br>
-  <h3> Đồ của Addikt có thể gây nghiện.</h3> -->
-  <div class="featured-products">
-    <div class="product-slider-custom">
-      <!-- Bên trái: ảnh cố định -->
-      <div class="static-image">
-        <img src="img/somi-hoa2.jpg" alt="Somi Hoa 2">
-      </div>
-
-      <!-- Bên phải: slider ảnh -->
-      <div class="slider-area" id="slider1">
-        <div class="slider-track">
-          <div class="slide">
-            <img src="img/somi-hoa.jpg" alt="Slide 1">
+      <h2>Classic menswear but Rock!</h2>
+      <div class="featured-products">
+        <div class="product-slider-custom">
+          <div class="static-image">
+            <img src="img/somi-hoa2.jpg" alt="Somi Hoa 2">
           </div>
-          <div class="slide">
-            <img src="img/somi-hoa3.jpg" alt="Slide 2">
-          </div>
-          <div class="slide">
-            <img src="img/somi-hoa4.jpg" alt="Slide 3">
+          <div class="slider-area" id="slider1">
+            <div class="slider-track">
+              <div class="slide"><img src="img/somi-hoa.jpg" alt="Slide 1"></div>
+              <div class="slide"><img src="img/somi-hoa3.jpg" alt="Slide 2"></div>
+              <div class="slide"><img src="img/somi-hoa4.jpg" alt="Slide 3"></div>
+            </div>
+            <button class="prev" onclick="changeSlide(-1, 'slider1')">&#10094;</button>
+            <button class="next" onclick="changeSlide(1, 'slider1')">&#10095;</button>
           </div>
         </div>
-
-        <!-- Nút chuyển ảnh -->
-        <button class="prev" onclick="changeSlide(-1, 'slider1')">&#10094;</button>
-        <button class="next" onclick="changeSlide(1,  'slider1')">&#10095;</button>
-      </div>
-    </div>
-
-    <div class="product-slider-custom">
-      
-      <!-- Bên trái: slider ảnh -->
-      <div class="slider-area" id="slider2">
-        <div class="slider-track">
-          <div class="slide">
-            <img src="img/Pinstripe suit2.jpg" alt="Slide 1">
+        <div class="product-slider-custom">
+          <div class="slider-area" id="slider2">
+            <div class="slider-track">
+              <div class="slide"><img src="img/Pinstripe suit2.jpg" alt="Slide 1"></div>
+              <div class="slide"><img src="img/Pinstripe suit4.jpg" alt="Slide 2"></div>
+              <div class="slide"><img src="img/Pinstripe suit3.jpg" alt="Slide 3"></div>
+            </div>
+            <button class="prev" onclick="changeSlide(-1, 'slider2')">&#10094;</button>
+            <button class="next" onclick="changeSlide(1, 'slider2')">&#10095;</button>
           </div>
-          <div class="slide">
-            <img src="img/Pinstripe suit4.jpg" alt="Slide 2">
-          </div>
-          <div class="slide">
-            <img src="img/Pinstripe suit3.jpg" alt="Slide 3">
+          <div class="static-image">
+            <img src="img/Pinstripe suit1.jpg" alt="Pinstripe suit">
           </div>
         </div>
-
-        <!-- Nút chuyển ảnh -->
-        <button class="prev" onclick="changeSlide(-1, 'slider2')">&#10094;</button>
-        <button class="next" onclick="changeSlide(1, 'slider2')">&#10095;</button>
       </div>
-      <!-- Bên phải: ảnh cố định -->
-      <div class="static-image">
-        <img src="img/Pinstripe suit1.jpg" alt="Somi Hoa 2">
-      </div>
-
-    </div>
-  </div>
-  <button class="btn-showmore">SHOW MORE</button>
+      <button class="btn-showmore">SHOW MORE</button>
     </section>
-
-
-
 
     <section class="new-designs">
       <h2>Đáng để trải nghiệm</h2>
       <p>Các thiết kế mới ra mắt</p>
-    
-        <div class="Run_right_to_left">
-                  <!--   Chạy từ trái qua phải   -->
-
-      <div class="pic_info">
-              <!-- Sản phẩm -->
-        <div class="design-gallery" id="slider3">
-          <div class="pic-track">
-            <div class="pic">
-              <img src="img/Blazer Trắng Nam White Double Breasted Cocktail Collection1.jpg" alt="Slide 1">
-            </div>
-            <div class="pic">
-              <img src="img/Blazer Trắng Nam White Double Breasted Cocktail Collection2.jpg" alt="Slide 2">
-            </div>
-            <div class="pic">
-              <img src="img/Blazer Trắng Nam White Double Breasted Cocktail Collection3.jpg" alt="Slide 3">
-            </div>
-            <div class="pic">
-              <img src="img/suit_size.jpg" alt="Slide 4">
-            </div>
-            
-        </div>
-
-        <!-- Nút chuyển ảnh -->
-        <button class="prev" onclick="changeSlide(-1, 'slider3')">&#10094;</button>
-        <button class="next" onclick="changeSlide(1, 'slider3')">&#10095;</button>
+      <div class="Run_right_to_left" id="productGallery">
+        <!-- Các sản phẩm sẽ được thêm bằng JS để dễ quản lý -->
       </div>
-        <!-- Cột thông tin sản phẩm -->
-        <div class="product-info">
-          <div class="product-name">White Double Breasted - Cocktail Collection</div>
-          <div class="price-row">
-            <p class="current-price">1.900.000đ</p>
-            <p class="old-price">1.200.000đ</p>
-          </div>
-          
-          <!-- Các size -->
-          <!-- <div class="size-row">
-            <div class="size">M</div> <div class="size">L</div> <div class="size">XL</div> <div class="size">XXL</div>
-          </div> -->
-          
-          <!-- Rating & bye -->
-          <div class="rating">
-            <!-- Giỏ hàng hình thang -->
-            <div class="cart-icon">
-              <i class="fa-solid fa-cart-arrow-down"></i>
-            </div>
-              <div class="star-gap">
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-              </div>
-          </div>
-          
-        </div>          
+    </section>
+
+    <div class="fashion-inspiration">
+      <h2>Cảm hứng thời trang</h2>
+      <p>Khám phá phong cách và xu hướng mới nhất từ Addikt</p>
+      <div class="inspiration-gallery">
+        <img src="img/david beckham.jpg" alt="David Beckham">
+        <img src="img/tony motana.jpg" alt="Tony Motana">
+        <img src="img/GTA.jpg" alt="GTA street style">
+        <img src="img/quan loe.jpg" alt="Flared pants">
       </div>
-      
-      <div class="pic_info">
-              <!-- Sản phẩm -->
-        <div class="design-gallery" id="slider4">
-          <div class="pic-track">
-            <div class="pic">
-              <img src="img/Addikt Gallant Flared Hight Rise Trousers (1).jpg" alt="Slide 1">
-            </div>
-            <div class="pic">
-              <img src="img/Addikt Gallant Flared Hight Rise Trousers (2).jpg" alt="Slide 2">
-            </div>
-            <div class="pic">
-              <img src="img/Addikt Gallant Flared Hight Rise Trousers (3).jpg" alt="Slide 3">
-            </div>
-            <div class="pic">
-              <img src="img/Addikt Gallant Flared Hight Rise Trousers (4).jpg" alt="Slide 4">
-            </div>
-            <div class="pic">
-              <img src="img/Addikt Gallant Flared Hight Rise Trousers (5).jpg" alt="Slide 5">
-            </div>
-        </div>
-
-        <!-- Nút chuyển ảnh -->
-        <button class="prev" onclick="changeSlide(-1, 'slider4')">&#10094;</button>
-        <button class="next" onclick="changeSlide(1, 'slider4')">&#10095;</button>
-      </div>
-
-        <!-- Cột thông tin sản phẩm -->
-          <div class="product-info">
-          <div class="product-name">Addikt Gallant Flared Hight Rise Trouser</div>
-          <div class="price-row">
-            <p class="current-price">400.000đ</p>
-            <p class="old-price">500.000đ</p>
-          </div>
-          
-          <!-- Các size -->
-          <!-- <div class="size-row">
-            <div class="size">M</div> <div class="size">L</div> <div class="size">XL</div> <div class="size">XXL</div>
-          </div> -->
-          
-          <!-- Rating & bye -->
-          <div class="rating">
-            <!-- Giỏ hàng hình thang -->
-            <div class="cart-icon">
-              <i class="fa-solid fa-cart-arrow-down"></i>
-            </div>
-
-              <div class="star-gap">
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-              </div>
-          </div>
-          
-        </div>          
-      </div>
-
-      <div class="pic_info">
-                  <!-- Sản phẩm -->
-            <div class="design-gallery" id="slider5">
-              <div class="pic-track">
-                <div class="pic">
-                  <img src="img/Addikt Gallant Blazer Peak Lapel Classic Vibe.jpg" alt="Slide 1">
-                </div>
-                <div class="pic">
-                  <img src="img/Addikt Gallant Blazer Peak Lapel Classic Vibe2.jpg" alt="Slide 2">
-                </div>
-                <div class="pic">
-                  <img src="img/Addikt Gallant Blazer Peak Lapel Classic Vibe3.jpg" alt="Slide 3">
-                </div>
-                <div class="pic">
-                  <img src="img/Addikt Gallant Blazer Peak Lapel Classic Vibe4.jpg" alt="Slide 4">
-                </div>
-                <div class="pic">
-                  <img src="img/suit_size.jpg" alt="Slide 5">
-                </div>
-            </div>
-
-            <!-- Nút chuyển ảnh -->
-            <button class="prev" onclick="changeSlide(-1, 'slider5')">&#10094;</button>
-            <button class="next" onclick="changeSlide(1, 'slider5')">&#10095;</button>
-          </div>
-
-            <!-- Cột thông tin sản phẩm -->
-              <div class="product-info">
-              <div class="product-name">Addikt Gallant Flared Hight Rise Trouser</div>
-              <div class="price-row">
-                <p class="current-price">1.200.000đ</p>
-                <p class="old-price">2.100.000đ</p>
-              </div>
-              
-              <!-- Các size -->
-              <!-- <div class="size-row">
-                <div class="size">M</div> <div class="size">L</div> <div class="size">XL</div> <div class="size">XXL</div>
-              </div> -->
-              
-              <!-- Rating & bye -->
-              <div class="rating">
-                <!-- Giỏ hàng hình thang -->
-                <div class="cart-icon">
-                  <i class="fa-solid fa-cart-arrow-down"></i>
-                </div>
-
-                  <div class="star-gap">
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                </div>
-              </div>
-              
-            </div>          
-      </div>
-
-      <div class="pic_info">
-              <!-- Sản phẩm -->
-        <div class="design-gallery" id="slider6">
-          <div class="pic-track">
-            <div class="pic">
-              <img src="img/Addikt White Gallant Shirt1.jpg" alt="Slide 1">
-            </div>
-            <div class="pic">
-              <img src="img/Addikt White Gallant Shirt2.jpg" alt="Slide 2">
-            </div>
-            <div class="pic">
-              <img src="img/Addikt White Gallant Shirt3.jpg" alt="Slide 3">
-            </div>
-            <div class="pic">
-              <img src="img/Addikt White Gallant Shirt4.png" alt="Slide 4">
-            </div>
-            
-        </div>
-
-        <!-- Nút chuyển ảnh -->
-        <button class="prev" onclick="changeSlide(-1, 'slider6')">&#10094;</button>
-        <button class="next" onclick="changeSlide(1, 'slider6')">&#10095;</button>
-      </div>
-        <!-- Cột thông tin sản phẩm -->
-        <div class="product-info">
-          <div class="product-name">Addikt White Gallant Shirt</div>
-          <div class="price-row">
-            <p class="current-price">450.000đ</p>
-            <p class="old-price">500.000đ</p>
-          </div>
-          
-          <!-- Các size -->
-          <!-- <div class="size-row">
-            <div class="size">M</div> <div class="size">L</div> <div class="size">XL</div> <div class="size">XXL</div>
-          </div> -->
-          
-          <!-- Rating & bye -->
-          <div class="rating">
-            <!-- Giỏ hàng hình thang -->
-            <div class="cart-icon">
-              <i class="fa-solid fa-cart-arrow-down"></i>
-            </div>
-              <div class="star-gap">
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-              </div>
-          </div>
-          
-        </div>          
-      </div>
-
-      <div class="pic_info">
-              <!-- Sản phẩm -->
-        <div class="design-gallery" id="slider7">
-          <div class="pic-track">
-            <div class="pic">
-              <img src="img/Pinstripe Trousers Sidetab1.jpg" alt="Slide 1">
-            </div>
-            <div class="pic">
-              <img src="img/Pinstripe Trousers Sidetab2.jpg" alt="Slide 2">
-            </div>
-            <div class="pic">
-              <img src="img/Pinstripe Trousers Sidetab3.jpg" alt="Slide 3">
-            </div>
-            <div class="pic">
-              <img src="img/Pinstripe Trousers Sidetab4.jpg" alt="Slide 4">
-            </div>
-            <div class="pic">
-              <img src="img/Pinstripe Trousers Sidetab - size.jpg" alt="Slide 4"> 
-            </div>
-            
-        </div>
-
-        <!-- Nút chuyển ảnh -->
-        <button class="prev" onclick="changeSlide(-1, 'slider7')">&#10094;</button>
-        <button class="next" onclick="changeSlide(1, 'slider7')">&#10095;</button>
-      </div>
-        <!-- Cột thông tin sản phẩm -->
-        <div class="product-info">
-          <div class="product-name">Pinstripe Trousers Sidetab</div>
-          <div class="price-row">
-            <p class="current-price">550.000đ</p>
-            <p class="old-price">650.000đ</p>
-          </div>
-          
-          <!-- Các size -->
-          <!-- <div class="size-row">
-            <div class="size">M</div> <div class="size">L</div> <div class="size">XL</div> <div class="size">XXL</div>
-          </div> -->
-          
-          <!-- Rating & bye -->
-          <div class="rating">
-            <!-- Giỏ hàng hình thang -->
-            <div class="cart-icon">
-              <i class="fa-solid fa-cart-arrow-down"></i>
-            </div>
-              <div class="star-gap">
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-              </div>
-          </div>
-          
-        </div>          
-      </div>
-
-      <div class="pic_info">
-              <!-- Sản phẩm -->
-        <div class="design-gallery" id="slider8">
-          <div class="pic-track">
-            <div class="pic">
-              <img src="img/Rivet Flared Jeans Addikt1.jpg" alt="Slide 1">
-            </div>
-            <div class="pic">
-              <img src="img/Rivet Flared Jeans Addikt2.jpg" alt="Slide 2">
-            </div>
-            <div class="pic">
-              <img src="img/Rivet Flared Jeans Addikt3.jpg" alt="Slide 3">
-            </div>
-            <div class="pic">
-              <img src="img/Rivet Flared Jeans Addikt4.jpg" alt="Slide 3">
-            </div>
-            <div class="pic">
-              <img src="img/Addikt Gallant Flared Hight Rise Trousers (5).jpg" alt="Slide 4">
-            </div>
-            
-        </div>
-
-        <!-- Nút chuyển ảnh -->
-        <button class="prev" onclick="changeSlide(-1, 'slider8')">&#10094;</button>
-        <button class="next" onclick="changeSlide(1, 'slider8')">&#10095;</button>
-      </div>
-        <!-- Cột thông tin sản phẩm -->
-        <div class="product-info">
-          <div class="product-name">Rivet Flared Jeans Addikt</div>
-          <div class="price-row">
-            <p class="current-price">900.000đ</p>
-            <p class="old-price">1.000.000đ</p>
-          </div>
-          
-          <!-- Các size -->
-          <!-- <div class="size-row">
-            <div class="size">M</div> <div class="size">L</div> <div class="size">XL</div> <div class="size">XXL</div>
-          </div> -->
-          
-          <!-- Rating & bye -->
-          <div class="rating">
-            <!-- Giỏ hàng hình thang -->
-            <div class="cart-icon">
-              <i class="fa-solid fa-cart-arrow-down"></i>
-            </div>
-              <div class="star-gap">
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-              </div>
-          </div>
-          
-        </div>          
-      </div>
-
-      
     </div>
-</section>
+  </main>
 
-<!--  Service  -->
-
-
-<!-- Cảm hứng thời trang -->
-
-<div class="fashion-inspiration">
-  <h2>Cảm hứng thời trang</h2>
-  <p>Khám phá phong cách và xu hướng mới nhất từ Addikt</p>
-  <div class="inspiration-gallery">
-    <img src="img/david beckham.jpg" alt="David Beckham">
-    <img src="img/tony motana.jpg" alt="Tony Motana GTA ">
-    <img src="img/GTA.jpg" alt="GTA street style">
-    <img src="img/quan loe.jpg" alt="Flared pants">
-  </div>
-
-
-</main>
-
-  <footer class="footer-lv">
+  <footer class="footer-lv glass">
     <div class="footer-logo">Addikt</div>
     <div class="footer-sections-lv">
       <div class="footer-col">
         <h4>Hỗ Trợ</h4>
-          <ul class="footer-list">
-            <li>Quý khách có thể liên hệ với chúng tôi qua Hotline <b>+84xxxxxxxxxx</b>, <a href="#">Zalo</a>, <a href="#">Email</a>, hoặc <a href="#">các phương thức liên hệ khác</a>.</li>
-            <li>Câu hỏi thường gặp</li>
-            <li>Chăm sóc sản phẩm</li>
-            <li>Cửa hàng</li>
-          </ul>
+        <ul class="footer-list">
+          <li>Quý khách có thể liên hệ với chúng tôi qua Hotline <b>+84xxxxxxxxxx</b>, <a href="#">Zalo</a>, <a href="#">Email</a>, hoặc <a href="#">các phương thức liên hệ khác</a>.</li>
+          <li>Câu hỏi thường gặp</li>
+          <li>Chăm sóc sản phẩm</li>
+          <li>Cửa hàng</li>
+        </ul>
       </div>
-
       <div class="footer-col">
-        <h4> Dịch Vụ</h4>
-          <ul class="footer-list">
-            <li>Dịch vụ bảo hành</li>
-            <li>Dịch vụ cá nhân hóa</li>
-            <li>Nghệ thuật tặng quà</li>
-            <li>Tải ứng dụng của chúng tôi</li>
-          </ul>
+        <h4>Dịch Vụ</h4>
+        <ul class="footer-list">
+          <li>Dịch vụ bảo hành</li>
+          <li>Dịch vụ cá nhân hóa</li>
+          <li>Nghệ thuật tặng quà</li>
+          <li>Tải ứng dụng của chúng tôi</li>
+        </ul>
       </div>
-
       <div class="footer-col">
         <h4>Về ADDIKT</h4>
-          <ul class="footer-list">
-            <li>Buổi trình diễn thời trang</li>
-            <li>Nghệ thuật & Văn hóa</li>
-            <li>Phát triển bền vững</li>
-            <li>Tin mới nhất</li>
-            <li>Nghề nghiệp</li>
-          </ul>
+        <ul class="footer-list">
+          <li>Buổi trình diễn thời trang</li>
+          <li>Nghệ thuật & Văn hóa</li>
+          <li>Phát triển bền vững</li>
+          <li>Tin mới nhất</li>
+          <li>Nghề nghiệp</li>
+        </ul>
       </div>
-
       <div class="footer-col">
         <h4>Kết nối với chúng tôi</h4>
-          <ul class="footer-list">
-            <li><a href="#">Đăng ký</a> nhận thư điện tử để cập nhật những tin tức mới nhất từ ADDIKT, bao gồm các buổi ra mắt độc quyền trực tuyến và bộ sưu tập mới.</li>
-            <li>Theo dõi chúng tôi</li>
-          </ul>
+        <ul class="footer-list">
+          <li><a href="#">Đăng ký</a> nhận thư điện tử để cập nhật những tin tức mới nhất từ ADDIKT, bao gồm các buổi ra mắt độc quyền trực tuyến và bộ sưu tập mới.</li>
+          <li>Theo dõi chúng tôi</li>
+        </ul>
       </div>
     </div>
-    
     <div class="footer-bottom-lv">
       <div class="footer-country">
-         <!-- Inline SVG fallback for the Vietnam flag to ensure it always displays -->
-         <svg width="16" height="12" viewBox="0 0 16 12" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-           <rect width="16" height="12" fill="#DA1212" />
-           <polygon fill="#FFDD00" points="8,1.8 9.1,4.6 12,4.6 9.6,6.5 10.6,9.2 8,7.4 5.4,9.2 6.4,6.5 4,4.6 6.9,4.6" />
-         </svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" xmlns="http://www.w3.org/2000/svg">
+          <rect width="16" height="12" fill="#DA1212" />
+          <polygon fill="#FFDD00" points="8,1.8 9.1,4.6 12,4.6 9.6,6.5 10.6,9.2 8,7.4 5.4,9.2 6.4,6.5 4,4.6 6.9,4.6" />
+        </svg>
         <span>Việt Nam</span>
       </div>
       <div class="footer-links">
@@ -600,9 +185,9 @@
     </div>
   </footer>
 
+  <!-- Modal thanh toán (được load từ pay.html nội dung) -->
+  <div id="payment-modal" style="display:none;"></div>
+
   <script src="script.js"></script>
-
-
-     
 </body>
 </html>

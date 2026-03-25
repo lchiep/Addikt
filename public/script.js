@@ -1,452 +1,418 @@
-// Navbar transparency effect
+// ==== ĐỢI DOM TẢI XONG ====
 document.addEventListener('DOMContentLoaded', function() {
-  const navbar = document.querySelector('.navbar');
-  if (!navbar) return;
 
-  function updateNavbarOpacity() {
-    if (window.scrollY === 0) {
-      navbar.style.backgroundColor = 'rgba(0,0,0,0)';
-      navbar.style.transition = 'background-color 0.3s';
+  // ========== 1. NAVBAR THU GỌN KHI SCROLL ==========
+  const navbar = document.getElementById('mainNavbar');
+  const navbarFull = document.getElementById('navbarFull');
+  const navbarCompact = document.getElementById('navbarCompact');
+  const compactLogo = document.querySelector('.compact-logo');
+
+  let isCompact = false;        // trạng thái hiện tại (true: thu gọn)
+  let scrollThreshold = 80;     // ngưỡng scroll (px)
+
+  function setNavbarCompact(compact) {
+    if (compact === isCompact) return;
+    isCompact = compact;
+    if (compact) {
+      navbarFull.style.display = 'none';
+      navbarCompact.style.display = 'flex';
+      navbar.classList.add('compact-mode');
     } else {
-      navbar.style.backgroundColor = 'rgba(0,0,0,0.9)';
-      navbar.style.transition = 'background-color 0.3s';
+      navbarFull.style.display = 'flex';
+      navbarCompact.style.display = 'none';
+      navbar.classList.remove('compact-mode');
+    }
+  }
+
+  // Xử lý sự kiện scroll
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > scrollThreshold) {
+      if (!isCompact) setNavbarCompact(true);
+    } else {
+      // Nếu muốn tự mở rộng khi lên đầu, bỏ comment dòng dưới
+      // if (isCompact) setNavbarCompact(false);
+      // Giữ nguyên theo yêu cầu: không tự mở, chỉ mở khi click vào logo
+    }
+  });
+
+  // Click vào logo compact để mở rộng
+  if (compactLogo) {
+    compactLogo.addEventListener('click', () => {
+      if (isCompact) setNavbarCompact(false);
+    });
+  }
+
+  // ========== 2. HIỆU ỨNG TRONG SUỐT NAVBAR KHI SCROLL (tăng độ đậm) ==========
+  function updateNavbarOpacity() {
+    if (!navbar) return;
+    if (window.scrollY > 50) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
     }
   }
 
   updateNavbarOpacity();
   window.addEventListener('scroll', updateNavbarOpacity);
-});
-/* Simple demo product list (used by the search demo). Keep small and optional. */
-const products = [
-  { id: 1, name: "Vest Addikt", price: 990000 },
-  { id: 2, name: "Sơ mi trắng", price: 450000 },
-  { id: 3, name: "Quần loe đen", price: 590000 }
-];
 
-/* Search toggle (guarded in case elements are not present) */
-const searchBtn = document.querySelector('.search-btn');
-const searchSection = document.querySelector('.search-section');
-if (searchBtn && searchSection) {
-  searchBtn.addEventListener('click', () => {
-    searchSection.classList.toggle('active');
-  });
-
-  // Click outside to close
-  document.addEventListener('click', (e) => {
-    if (!searchBtn.contains(e.target) && !searchSection.contains(e.target)) {
-      searchSection.classList.remove('active');
-    }
-  });
-}
-
-const cart = [];
-
-function displayResults(results) {
-  const container = document.getElementById("searchResults");
-  if (!container) return;
-  container.innerHTML = "";
-  if (results.length === 0) {
-    container.innerHTML = "<p>Không tìm thấy sản phẩm nào</p>";
-    return;
-  }
-  results.forEach(p => {
-    const item = document.createElement("div");
-    item.innerHTML = `${p.name} - ${p.price.toLocaleString()}đ <button onclick="addToCart(${p.id})">Thêm</button>`;
-    container.appendChild(item);
-  });
-}
-
-function addToCart(id) {
-  const product = products.find(p => p.id === id);
-  if (product) {
-    cart.push(product);
-    updateCartDisplay();
-  }
-}
-
-function updateCartDisplay() {
-  const cartList = document.getElementById("cartItems");
-  if (!cartList) return;
-  cartList.innerHTML = "";
-  cart.forEach(item => {
-    const li = document.createElement("li");
-    li.textContent = `${item.name} - ${item.price.toLocaleString()}đ`;
-    cartList.appendChild(li);
-  });
-}
-
-// Search input (guarded)
-const searchInput = document.getElementById("searchInput");
-if (searchInput) {
-  searchInput.addEventListener("input", function () {
-    const keyword = this.value.toLowerCase();
-    const results = products.filter(p => p.name.toLowerCase().includes(keyword));
-    displayResults(results);
-  });
-}
-
-// Registration/login forms (guarded)
-const regForm = document.getElementById("registerForm");
-if (regForm) {
-  regForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-    const username = document.getElementById("regUsername").value;
-    const password = document.getElementById("regPassword").value;
-    localStorage.setItem(`user_${username}`, password);
-    alert("Đăng ký thành công!");
-  });
-}
-
-const loginForm = document.getElementById("loginForm");
-if (loginForm) {
-  loginForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-    const username = document.getElementById("loginUsername").value;
-    const password = document.getElementById("loginPassword").value;
-    const storedPassword = localStorage.getItem(`user_${username}`);
-    if (storedPassword === password) {
-      alert("Đăng nhập thành công!");
-    } else {
-      alert("Sai thông tin đăng nhập!");
-    }
-  });
-}
-
-/* Slider initialization: wire all prev/next buttons to their corresponding tracks.
-   Works for containers that include either `.slider-track` or `.pic-track`.
-   Also exposes a global `changeSlide(direction, sliderId)` function so existing
-   inline `onclick` attributes in the HTML keep working. */
-function initSliders() {
-  const containers = document.querySelectorAll('.slider-area, .design-gallery');
-
-  containers.forEach(container => {
-    const track = container.querySelector('.slider-track, .pic-track');
-    if (!track) return;
-    const slides = Array.from(track.children);
-    const prevBtn = container.querySelector('.prev');
-    const nextBtn = container.querySelector('.next');
-    let index = 0;
-
-    // Helper: set each slide width to container width and translate by pixels
-    const resizeAndUpdate = () => {
-      const slideWidth = container.clientWidth;
-      slides.forEach(s => {
-        s.style.minWidth = `${slideWidth}px`;
-      });
-      track.style.transition = 'transform 0.5s ease-in-out';
-      track.style.transform = `translateX(-${index * slideWidth}px)`;
-      container.dataset.index = String(index);
-    };
-
-    if (prevBtn) prevBtn.addEventListener('click', () => {
-      index = (index - 1 + slides.length) % slides.length;
-      resizeAndUpdate();
+  // ========== 3. TÌM KIẾM (TOGGLE) ==========
+  const searchBtn = document.querySelector('.search-btn');
+  const searchSection = document.querySelector('.search-section');
+  if (searchBtn && searchSection) {
+    searchBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      searchSection.classList.toggle('active');
     });
-
-    if (nextBtn) nextBtn.addEventListener('click', () => {
-      index = (index + 1) % slides.length;
-      resizeAndUpdate();
+    document.addEventListener('click', (e) => {
+      if (!searchSection.contains(e.target) && !searchBtn.contains(e.target)) {
+        searchSection.classList.remove('active');
+      }
     });
+  }
 
-    // initialize dataset index and sizes
-    container.dataset.index = '0';
-    // recalc on load and when window resizes
-    window.addEventListener('resize', resizeAndUpdate);
-    resizeAndUpdate();
-  });
+  // ========== 4. SIDE NAVIGATION ==========
+  const sideNav = document.getElementById('sideNav');
+  const menuBtn = document.querySelector('.menu-btn');
+  if (menuBtn && sideNav) {
+    menuBtn.addEventListener('click', () => {
+      sideNav.classList.toggle('open');
+    });
+    document.addEventListener('click', (e) => {
+      if (sideNav.classList.contains('open') && !sideNav.contains(e.target) && !menuBtn.contains(e.target)) {
+        sideNav.classList.remove('open');
+      }
+    });
+  }
 
-  // Global helper for inline onclick handlers already present in HTML
+  // ========== 5. SLIDER (hỗ trợ inline onclick và tự động) ==========
+  // Hàm toàn cục để dùng trong onclick HTML
   window.changeSlide = function(direction, sliderId) {
     const container = document.getElementById(sliderId);
     if (!container) return;
     const track = container.querySelector('.slider-track, .pic-track');
     if (!track) return;
     const slides = Array.from(track.children);
-    let current = parseInt(container.dataset.index || '0', 10);
-    current = (current + direction + slides.length) % slides.length;
-    container.dataset.index = String(current);
+    let index = parseInt(container.dataset.index || '0', 10);
+    index = (index + direction + slides.length) % slides.length;
+    container.dataset.index = index;
     const slideWidth = container.clientWidth;
-    track.style.transition = 'transform 0.5s ease-in-out';
-    track.style.transform = `translateX(-${current * slideWidth}px)`;
+    track.style.transform = `translateX(-${index * slideWidth}px)`;
   };
-}
 
-document.addEventListener('DOMContentLoaded', initSliders);
-
-// Nút chuyển ảnh
-
-// Footer collapsible on small screens
-function initFooterCollapse() {
-  const cols = document.querySelectorAll('.footer-col');
-  if (!cols || cols.length === 0) return;
-
-  cols.forEach(col => {
-    const hdr = col.querySelector('h4');
-    const list = col.querySelector('.footer-list');
-    if (!hdr || !list) return;
-
-    hdr.setAttribute('role', 'button');
-    hdr.setAttribute('tabindex', '0');
-    hdr.setAttribute('aria-expanded', String(col.classList.contains('open')));
-    list.setAttribute('aria-hidden', String(!col.classList.contains('open')));
-
-    hdr.addEventListener('click', () => {
-      if (window.innerWidth > 1100) return; // only collapse on smaller screens (match CSS breakpoint)
-      const isOpen = col.classList.toggle('open');
-      hdr.setAttribute('aria-expanded', String(isOpen));
-      list.setAttribute('aria-hidden', String(!isOpen));
-    });
-
-    hdr.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        hdr.click();
-      }
-    });
-  });
-}
-
-document.addEventListener('DOMContentLoaded', initFooterCollapse);
-
-/* Star rating hover & click & double-click handlers */
-function initStarRatings() {
-  const starGroups = document.querySelectorAll('.star-gap');
-  
-  starGroups.forEach(group => {
-    const stars = Array.from(group.querySelectorAll('i'));
-
-    // 1. Helper: Highlight tạm thời khi di chuột (Hover)
-    const setHover = (idx) => {
-      stars.forEach((s, i) => {
-        if (i <= idx) s.classList.add('hover'); else s.classList.remove('hover');
-      });
-    };
-
-    // 2. Helper: Set trạng thái đã chọn (Active)
-    const setActive = (idx) => {
-      stars.forEach((s, i) => {
-        if (i <= idx) s.classList.add('active'); else s.classList.remove('active');
-      });
-    };
-
-    // 3. (MỚI) Helper: Reset về trạng thái ban đầu (Xóa hết Active)
-    const resetActive = () => {
-      stars.forEach(s => {
-        s.classList.remove('active');
-      });
-    };
-
-    // Sự kiện rời chuột khỏi nhóm sao -> xóa Hover
-    group.addEventListener('mouseleave', () => {
-      stars.forEach(s => s.classList.remove('hover'));
-    });
-
-    // Gán sự kiện cho từng ngôi sao
-    stars.forEach((star, idx) => {
-      star.style.cursor = 'pointer';
-
-      // Di chuột vào -> Hiển thị hover
-      star.addEventListener('mouseenter', () => setHover(idx));
-
-      // Bấm 1 lần -> Chọn đánh giá
-      star.addEventListener('click', () => setActive(idx));
-
-      // (MỚI) Bấm 2 lần (Double click) -> Huỷ đánh giá
-      star.addEventListener('dblclick', () => {
-        resetActive();
-      });
-    });
-  });
-}
-
-document.addEventListener('DOMContentLoaded', initStarRatings);
-// Auto-scroll gallery when cursor is held near edge
-function initAutoScrollGalleries() {
-  const zoneWidthPercent = 0.10; // 10% each side area
-  const holdDelay = 1000; // hold 1s before starting
-  // const baseSpeed = 1.2; // px per frame (approx ~72px/s on 60fps)
-
-  containers.forEach(container => {
-    // make sure it can overflow horizontally
-    container.style.overflowX = 'hidden';
-    container.style.scrollBehavior = 'smooth';
-    const leftZone = document.createElement('div');
-    const rightZone = document.createElement('div');
-    leftZone.className = 'run-hover-zone left';
-    rightZone.className = 'run-hover-zone right';
-    container.appendChild(leftZone);
-    container.appendChild(rightZone);
-
-    let timer = null;
-    let rafId = null;
-    let direction = 0; // -1 left, +1 right
-    let isDragging = false;
-
-    const startScroll = (dir) => {
-      direction = dir;
-      const step = () => {
-        if (!direction) return;
-        // stop at edges
-        if (direction === 1 && container.scrollLeft >= container.scrollWidth - container.clientWidth - 1) { stopScroll(); return; }
-        if (direction === -1 && container.scrollLeft <= 0) { stopScroll(); return; }
-        // scroll by speed; direction +1 means move to right (show left items), we need to scroll left negative
-        container.scrollLeft += baseSpeed * direction;
-        rafId = requestAnimationFrame(step);
+  function initSliders() {
+    const containers = document.querySelectorAll('.slider-area, .design-gallery');
+    containers.forEach(container => {
+      const track = container.querySelector('.slider-track, .pic-track');
+      if (!track) return;
+      const slides = Array.from(track.children);
+      let index = 0;
+      const update = () => {
+        const w = container.clientWidth;
+        slides.forEach(s => s.style.minWidth = `${w}px`);
+        track.style.transform = `translateX(-${index * w}px)`;
+        container.dataset.index = index;
       };
-      rafId = requestAnimationFrame(step);
-    };
-
-    const stopScroll = () => {
-      direction = 0;
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = null;
-      if (timer) clearTimeout(timer);
-      timer = null;
-    };
-
-    const onZoneEnter = (dir) => {
-      // wait holdDelay ms before starting scroll
-      if (timer) clearTimeout(timer);
-      if (container.dataset.dragging === '1') return; // don't auto-start while dragging
-      timer = setTimeout(() => startScroll(dir), holdDelay);
-    };
-
-    [leftZone, rightZone].forEach((zone, idx) => {
-      const dir = idx === 0 ? -1 : +1;
-      zone.addEventListener('mouseenter', (e) => onZoneEnter(dir));
-      zone.addEventListener('mouseleave', stopScroll);
-      zone.addEventListener('mousemove', (e) => {
-        // if pointer moves inside zone, don't reset timer
+      const prev = container.querySelector('.prev');
+      const next = container.querySelector('.next');
+      if (prev) prev.addEventListener('click', () => {
+        index = (index - 1 + slides.length) % slides.length;
+        update();
       });
+      if (next) next.addEventListener('click', () => {
+        index = (index + 1) % slides.length;
+        update();
+      });
+      window.addEventListener('resize', update);
+      update();
     });
+  }
+  initSliders();
 
-    // When mouse leaves container, stop scrolling
-    container.addEventListener('mouseleave', stopScroll);
-
-    // If container is not overflowing, hide zones
-    const updateZonesVisibility = () => {
-      if (container.scrollWidth > container.clientWidth + 1) {
-        leftZone.classList.add('visible');
-        rightZone.classList.add('visible');
-      } else {
-        leftZone.classList.remove('visible');
-        rightZone.classList.remove('visible');
-      }
-    };
-
-    // Recomputes on init and when window resizes
-    updateZonesVisibility();
-    window.addEventListener('resize', updateZonesVisibility);
-  });
-}
-
-document.addEventListener('DOMContentLoaded', initAutoScrollGalleries);
-
-// Drag to scroll for .Run_right_to_left containers
-function initDragScrollGalleries() {
-  const containers = document.querySelectorAll('.Run_right_to_left');
-  containers.forEach(container => {
-    let isDown = false;
-    let startX;
-    let scrollLeft;
-    container.addEventListener('mousedown', (e) => {
-      if (container.scrollWidth <= container.clientWidth) return;
+  // ========== 6. DRAG SCROLL CHO PRODUCT GALLERY (Run_right_to_left) ==========
+  const gallery = document.querySelector('.Run_right_to_left');
+  if (gallery) {
+    let isDown = false, startX, scrollLeft;
+    gallery.addEventListener('mousedown', (e) => {
       isDown = true;
-      container.dataset.dragging = '1';
-      container.classList.add('dragging');
-      startX = e.pageX - container.offsetLeft;
-      scrollLeft = container.scrollLeft;
-      // prevent default image drag
+      gallery.classList.add('dragging');
+      startX = e.pageX - gallery.offsetLeft;
+      scrollLeft = gallery.scrollLeft;
       e.preventDefault();
     });
     window.addEventListener('mouseup', () => {
-      if (isDown) {
-        isDown = false;
-        container.dataset.dragging = '0';
-        container.classList.remove('dragging');
-      }
+      isDown = false;
+      gallery.classList.remove('dragging');
     });
-    container.addEventListener('mouseleave', () => {
-      if (isDown) {
-        isDown = false;
-        container.dataset.dragging = '0';
-        container.classList.remove('dragging');
-      }
-    });
-    container.addEventListener('mousemove', (e) => {
+    gallery.addEventListener('mousemove', (e) => {
       if (!isDown) return;
-      const x = e.pageX - container.offsetLeft;
-      const walk = (x - startX) * 1; // scroll-fastness factor
-      container.scrollLeft = scrollLeft - walk;
+      const x = e.pageX - gallery.offsetLeft;
+      const walk = (x - startX) * 1.5;
+      gallery.scrollLeft = scrollLeft - walk;
     });
-
-    // touch events
-    container.addEventListener('touchstart', (e) => {
-      if (container.scrollWidth <= container.clientWidth) return;
-      container.dataset.dragging = '1';
-      container.classList.add('dragging');
-      startX = e.touches[0].pageX - container.offsetLeft;
-      scrollLeft = container.scrollLeft;
+    // Touch events
+    gallery.addEventListener('touchstart', (e) => {
+      isDown = true;
+      gallery.classList.add('dragging');
+      startX = e.touches[0].pageX - gallery.offsetLeft;
+      scrollLeft = gallery.scrollLeft;
     });
-    container.addEventListener('touchend', () => {
-      container.dataset.dragging = '0';
-      container.classList.remove('dragging');
+    gallery.addEventListener('touchend', () => {
+      isDown = false;
+      gallery.classList.remove('dragging');
     });
-    container.addEventListener('touchmove', (e) => {
-      if (container.dataset.dragging !== '1') return;
-      const x = e.touches[0].pageX - container.offsetLeft;
-      const walk = (x - startX) * 1;
-      container.scrollLeft = scrollLeft - walk;
+    gallery.addEventListener('touchmove', (e) => {
+      if (!isDown) return;
+      const x = e.touches[0].pageX - gallery.offsetLeft;
+      const walk = (x - startX) * 1.5;
+      gallery.scrollLeft = scrollLeft - walk;
     });
-  });
-}
-document.addEventListener('DOMContentLoaded', initDragScrollGalleries);
+  }
 
-// Side-nav toggle (click for touch, hover for desktop handled by CSS)
-document.addEventListener('DOMContentLoaded', function() {
-  const sideNav = document.getElementById('sideNav');
-  const toggle = document.querySelector('.side-nav-toggle');
-  if (!sideNav || !toggle) return;
-
-  // Click toggles open/close for touch devices
-  toggle.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const isOpen = sideNav.classList.toggle('open');
-    sideNav.setAttribute('aria-hidden', String(!isOpen));
-  });
-
-  // Also allow the header menu button to open/close the side-nav
-  const menuBtn = document.querySelector('.menu-btn');
-  if (menuBtn) {
-    menuBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isOpen = sideNav.classList.toggle('open');
-      sideNav.setAttribute('aria-hidden', String(!isOpen));
+  // ========== 7. STAR RATING (hover + click + double click) ==========
+  function initStars() {
+    document.querySelectorAll('.star-gap').forEach(group => {
+      const stars = Array.from(group.querySelectorAll('i'));
+      const setActive = (idx) => {
+        stars.forEach((s, i) => {
+          if (i <= idx) s.classList.add('active');
+          else s.classList.remove('active');
+        });
+      };
+      const resetActive = () => stars.forEach(s => s.classList.remove('active'));
+      stars.forEach((star, idx) => {
+        star.style.cursor = 'pointer';
+        star.addEventListener('click', () => setActive(idx));
+        star.addEventListener('dblclick', resetActive);
+      });
     });
+  }
+  initStars();
 
-    menuBtn.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        menuBtn.click();
+  // ========== 8. FOOTER COLLAPSE (trên mobile) ==========
+  function initFooterCollapse() {
+    const cols = document.querySelectorAll('.footer-col');
+    if (window.innerWidth <= 800) {
+      cols.forEach(col => {
+        const h4 = col.querySelector('h4');
+        const list = col.querySelector('.footer-list');
+        if (h4 && list) {
+          h4.style.cursor = 'pointer';
+          h4.addEventListener('click', () => {
+            col.classList.toggle('open');
+            if (col.classList.contains('open')) {
+              list.style.maxHeight = list.scrollHeight + 'px';
+            } else {
+              list.style.maxHeight = '0';
+            }
+          });
+          list.style.transition = 'max-height 0.3s ease';
+          list.style.overflow = 'hidden';
+          list.style.maxHeight = '0';
+        }
+      });
+    }
+  }
+  initFooterCollapse();
+
+  // ========== 9. HIỂN THỊ SẢN PHẨM (TỪ DỮ LIỆU MẪU) ==========
+  const productsData = [
+    {
+      id: 1,
+      name: "White Double Breasted - Cocktail",
+      price: 1900000,
+      oldPrice: 1200000,
+      images: [
+        "img/Blazer Trắng Nam White Double Breasted Cocktail Collection1.jpg",
+        "img/Blazer Trắng Nam White Double Breasted Cocktail Collection2.jpg",
+        "img/Blazer Trắng Nam White Double Breasted Cocktail Collection3.jpg",
+        "img/suit_size.jpg"
+      ]
+    },
+    {
+      id: 2,
+      name: "Addikt Gallant Flared High Rise Trouser",
+      price: 400000,
+      oldPrice: 500000,
+      images: [
+        "img/Addikt Gallant Flared Hight Rise Trousers (1).jpg",
+        "img/Addikt Gallant Flared Hight Rise Trousers (2).jpg",
+        "img/Addikt Gallant Flared Hight Rise Trousers (3).jpg",
+        "img/Addikt Gallant Flared Hight Rise Trousers (4).jpg",
+        "img/Addikt Gallant Flared Hight Rise Trousers (5).jpg"
+      ]
+    },
+    {
+      id: 3,
+      name: "Addikt Gallant Blazer Peak Lapel",
+      price: 1200000,
+      oldPrice: 2100000,
+      images: [
+        "img/Addikt Gallant Blazer Peak Lapel Classic Vibe.jpg",
+        "img/Addikt Gallant Blazer Peak Lapel Classic Vibe2.jpg",
+        "img/Addikt Gallant Blazer Peak Lapel Classic Vibe3.jpg",
+        "img/Addikt Gallant Blazer Peak Lapel Classic Vibe4.jpg",
+        "img/suit_size.jpg"
+      ]
+    },
+    {
+      id: 4,
+      name: "Addikt White Gallant Shirt",
+      price: 450000,
+      oldPrice: 500000,
+      images: [
+        "img/Addikt White Gallant Shirt1.jpg",
+        "img/Addikt White Gallant Shirt2.jpg",
+        "img/Addikt White Gallant Shirt3.jpg",
+        "img/Addikt White Gallant Shirt4.png"
+      ]
+    },
+    {
+      id: 5,
+      name: "Pinstripe Trousers Sidetab",
+      price: 550000,
+      oldPrice: 650000,
+      images: [
+        "img/Pinstripe Trousers Sidetab1.jpg",
+        "img/Pinstripe Trousers Sidetab2.jpg",
+        "img/Pinstripe Trousers Sidetab3.jpg",
+        "img/Pinstripe Trousers Sidetab4.jpg",
+        "img/Pinstripe Trousers Sidetab - size.jpg"
+      ]
+    },
+    {
+      id: 6,
+      name: "Rivet Flared Jeans Addikt",
+      price: 900000,
+      oldPrice: 1000000,
+      images: [
+        "img/Rivet Flared Jeans Addikt1.jpg",
+        "img/Rivet Flared Jeans Addikt2.jpg",
+        "img/Rivet Flared Jeans Addikt3.jpg",
+        "img/Rivet Flared Jeans Addikt4.jpg",
+        "img/Addikt Gallant Flared Hight Rise Trousers (5).jpg"
+      ]
+    }
+  ];
+
+  function renderProducts() {
+    const container = document.getElementById('productGallery');
+    if (!container) return;
+    container.innerHTML = '';
+    productsData.forEach((prod, idx) => {
+      const sliderId = `slider_prod_${idx}`;
+      const html = `
+        <div class="pic_info">
+          <div class="design-gallery" id="${sliderId}">
+            <div class="pic-track">
+              ${prod.images.map(img => `<div class="pic"><img src="${img}" alt="${prod.name}"></div>`).join('')}
+            </div>
+            <button class="prev" onclick="changeSlide(-1, '${sliderId}')">&#10094;</button>
+            <button class="next" onclick="changeSlide(1, '${sliderId}')">&#10095;</button>
+          </div>
+          <div class="product-info">
+            <div class="product-name">${prod.name}</div>
+            <div class="price-row">
+              <p class="current-price">${prod.price.toLocaleString()}đ</p>
+              <p class="old-price">${prod.oldPrice.toLocaleString()}đ</p>
+            </div>
+            <div class="rating">
+              <div class="cart-icon"><i class="fa-solid fa-cart-arrow-down" data-id="${prod.id}"></i></div>
+              <div class="star-gap">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      container.insertAdjacentHTML('beforeend', html);
+    });
+    // Khởi tạo lại slider cho các sản phẩm mới
+    initSliders();
+    // Thêm sự kiện cho nút giỏ hàng
+    document.querySelectorAll('.cart-icon i').forEach(icon => {
+      icon.addEventListener('click', (e) => {
+        const id = parseInt(e.currentTarget.dataset.id);
+        alert(`Đã thêm sản phẩm ID ${id} vào giỏ hàng (tạm thời)`);
+        // Có thể gọi API hoặc lưu vào localStorage ở đây
+      });
+    });
+    // Khởi tạo lại star rating cho các sản phẩm mới
+    initStars();
+  }
+  renderProducts();
+
+  // ========== 10. MODAL THANH TOÁN ==========
+  const paymentNavBtn = document.querySelector('#paymentNavBtn');
+  if (paymentNavBtn) {
+    paymentNavBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      showPaymentModal();
+    });
+  }
+
+  function showPaymentModal() {
+    let modal = document.getElementById('payment-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'payment-modal';
+      document.body.appendChild(modal);
+    }
+    modal.innerHTML = `
+      <div class="payment-content">
+        <h2><i class="fa-brands fa-cash-app"></i> Thanh toán</h2>
+        <p>Chức năng thanh toán đang phát triển. Vui lòng liên hệ hotline để được hỗ trợ.</p>
+        <button onclick="document.getElementById('payment-modal').style.display='none'">Đóng</button>
+      </div>
+    `;
+    modal.style.display = 'flex';
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.style.display = 'none';
+    });
+  }
+
+  // ========== 11. SEARCH DEMO (đơn giản) ==========
+  const searchInput = document.getElementById('searchInput');
+  const searchResultsDiv = document.getElementById('searchResults');
+  if (searchInput && searchResultsDiv) {
+    searchInput.addEventListener('input', function() {
+      const keyword = this.value.toLowerCase();
+      const filtered = productsData.filter(p => p.name.toLowerCase().includes(keyword));
+      if (filtered.length === 0) {
+        searchResultsDiv.innerHTML = '<p>Không tìm thấy sản phẩm</p>';
+      } else {
+        searchResultsDiv.innerHTML = filtered.map(p => `<div>${p.name} - ${p.price.toLocaleString()}đ</div>`).join('');
       }
     });
   }
 
-  // Close when clicking outside
-  document.addEventListener('click', (e) => {
-    if (!sideNav.contains(e.target) && sideNav.classList.contains('open')) {
-      sideNav.classList.remove('open');
-      sideNav.setAttribute('aria-hidden', 'true');
-    }
-  });
-
-  // Allow keyboard toggle on the button
-  toggle.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
+  // ========== 12. XỬ LÝ ĐĂNG NHẬP (localStorage demo) ==========
+  // Các hàm này dùng nếu bạn có form đăng ký/đăng nhập riêng
+  // Ở đây không cần nhưng giữ để tham khảo
+  const registerForm = document.getElementById('registerForm');
+  const loginForm = document.getElementById('loginForm');
+  if (registerForm) {
+    registerForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      toggle.click();
-    }
-  });
-});
+      const username = document.getElementById('regUsername')?.value;
+      const password = document.getElementById('regPassword')?.value;
+      if (username && password) {
+        localStorage.setItem(`user_${username}`, password);
+        alert('Đăng ký thành công!');
+      }
+    });
+  }
+  if (loginForm) {
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('loginUsername')?.value;
+      const password = document.getElementById('loginPassword')?.value;
+      const stored = localStorage.getItem(`user_${username}`);
+      if (stored === password) {
+        alert('Đăng nhập thành công!');
+      } else {
+        alert('Sai tài khoản hoặc mật khẩu');
+      }
+    });
+  }
 
-
+}); // Kết thúc DOMContentLoaded
