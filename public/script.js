@@ -7,8 +7,8 @@ document.addEventListener('DOMContentLoaded', function() {
   const navbarCompact = document.getElementById('navbarCompact');
   const compactLogo = document.querySelector('.compact-logo');
 
-  let isCompact = false;        // trạng thái hiện tại (true: thu gọn)
-  let scrollThreshold = 80;     // ngưỡng scroll (px)
+  let isCompact = false;
+  let scrollThreshold = 80;
 
   function setNavbarCompact(compact) {
     if (compact === isCompact) return;
@@ -24,25 +24,19 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  // Xử lý sự kiện scroll
   window.addEventListener('scroll', () => {
     if (window.scrollY > scrollThreshold) {
       if (!isCompact) setNavbarCompact(true);
-    } else {
-      // Nếu muốn tự mở rộng khi lên đầu, bỏ comment dòng dưới
-      // if (isCompact) setNavbarCompact(false);
-      // Giữ nguyên theo yêu cầu: không tự mở, chỉ mở khi click vào logo
     }
   });
 
-  // Click vào logo compact để mở rộng
   if (compactLogo) {
     compactLogo.addEventListener('click', () => {
       if (isCompact) setNavbarCompact(false);
     });
   }
 
-  // ========== 2. HIỆU ỨNG TRONG SUỐT NAVBAR KHI SCROLL (tăng độ đậm) ==========
+  // ========== 2. HIỆU ỨNG TRONG SUỐT NAVBAR ==========
   function updateNavbarOpacity() {
     if (!navbar) return;
     if (window.scrollY > 50) {
@@ -51,11 +45,10 @@ document.addEventListener('DOMContentLoaded', function() {
       navbar.classList.remove('scrolled');
     }
   }
-
   updateNavbarOpacity();
   window.addEventListener('scroll', updateNavbarOpacity);
 
-  // ========== 3. TÌM KIẾM (TOGGLE) ==========
+  // ========== 3. TÌM KIẾM ==========
   const searchBtn = document.querySelector('.search-btn');
   const searchSection = document.querySelector('.search-section');
   if (searchBtn && searchSection) {
@@ -70,7 +63,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // ========== 4. SIDE NAVIGATION ==========
+  // ========== 4. SIDE NAV ==========
   const sideNav = document.getElementById('sideNav');
   const menuBtn = document.querySelector('.menu-btn');
   if (menuBtn && sideNav) {
@@ -84,8 +77,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // ========== 5. SLIDER (hỗ trợ inline onclick và tự động) ==========
-  // Hàm toàn cục để dùng trong onclick HTML
+  // ========== 5. SLIDER GLOBAL ==========
   window.changeSlide = function(direction, sliderId) {
     const container = document.getElementById(sliderId);
     if (!container) return;
@@ -126,9 +118,8 @@ document.addEventListener('DOMContentLoaded', function() {
       update();
     });
   }
-  initSliders();
 
-  // ========== 6. DRAG SCROLL CHO PRODUCT GALLERY (Run_right_to_left) ==========
+  // ========== 6. DRAG SCROLL ==========
   const gallery = document.querySelector('.Run_right_to_left');
   if (gallery) {
     let isDown = false, startX, scrollLeft;
@@ -149,7 +140,6 @@ document.addEventListener('DOMContentLoaded', function() {
       const walk = (x - startX) * 1.5;
       gallery.scrollLeft = scrollLeft - walk;
     });
-    // Touch events
     gallery.addEventListener('touchstart', (e) => {
       isDown = true;
       gallery.classList.add('dragging');
@@ -168,7 +158,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // ========== 7. STAR RATING (hover + click + double click) ==========
+  // ========== 7. STAR RATING ==========
   function initStars() {
     document.querySelectorAll('.star-gap').forEach(group => {
       const stars = Array.from(group.querySelectorAll('i'));
@@ -186,9 +176,8 @@ document.addEventListener('DOMContentLoaded', function() {
       });
     });
   }
-  initStars();
 
-  // ========== 8. FOOTER COLLAPSE (trên mobile) ==========
+  // ========== 8. FOOTER COLLAPSE ==========
   function initFooterCollapse() {
     const cols = document.querySelectorAll('.footer-col');
     if (window.innerWidth <= 800) {
@@ -212,9 +201,8 @@ document.addEventListener('DOMContentLoaded', function() {
       });
     }
   }
-  initFooterCollapse();
 
-  // ========== 9. HIỂN THỊ SẢN PHẨM (TỪ DỮ LIỆU MẪU) ==========
+  // ========== 9. DỮ LIỆU SẢN PHẨM (CÓ ẢNH BẢNG SIZE) ==========
   const productsData = [
     {
       id: 1,
@@ -260,10 +248,10 @@ document.addEventListener('DOMContentLoaded', function() {
       price: 450000,
       oldPrice: 500000,
       images: [
-        "img/Addikt White Gallant Shirt1.jpg",
-        "img/Addikt White Gallant Shirt2.jpg",
-        "img/Addikt White Gallant Shirt3.jpg",
-        "img/Addikt White Gallant Shirt4.png"
+        "img/Addikt Gallant Shirt1.jpg",
+        "img/Addikt Gallant Shirt2.jpg",
+        "img/Addikt Gallant Shirt3.jpg",
+        "img/Addikt Gallant Shirt4.png"
       ]
     },
     {
@@ -291,6 +279,20 @@ document.addEventListener('DOMContentLoaded', function() {
         "img/Rivet Flared Jeans Addikt4.jpg",
         "img/Addikt Gallant Flared Hight Rise Trousers (5).jpg"
       ]
+    },
+    {
+      id: 7,
+      name: "Addikt Gallant Coat Peak Lapel Classic Vibe",
+      price: 1300000,
+      oldPrice: 1600000,
+      images: [
+        "img/Addikt Gallant Coat Peak Lapel Classic Vibe.jpg",
+        "img/Addikt Gallant Coat Peak Lapel Classic Vibe 1.jpg",
+        "img/Addikt Gallant Coat Peak Lapel Classic Vibe 2.jpg",
+        "img/Addikt Gallant Coat Peak Lapel Classic Vibe 3.jpg",
+        "img/Addikt Gallant Coat Peak Lapel Classic Vibe 4.jpg",
+        "img/Addikt Gallant Coat  - Size.jpg"
+      ]
     }
   ];
 
@@ -300,43 +302,50 @@ document.addEventListener('DOMContentLoaded', function() {
     container.innerHTML = '';
     productsData.forEach((prod, idx) => {
       const sliderId = `slider_prod_${idx}`;
+      let productImages = [...prod.images];
+      let sizeImage = null;
+      const lastImage = productImages[productImages.length - 1];
+      if (lastImage && lastImage.toLowerCase().includes('size')) {
+        sizeImage = productImages.pop();
+      }
       const html = `
         <div class="pic_info">
-          <div class="design-gallery" id="${sliderId}">
-            <div class="pic-track">
-              ${prod.images.map(img => `<div class="pic"><img src="${img}" alt="${prod.name}"></div>`).join('')}
-            </div>
-            <button class="prev" onclick="changeSlide(-1, '${sliderId}')">&#10094;</button>
-            <button class="next" onclick="changeSlide(1, '${sliderId}')">&#10095;</button>
-          </div>
-          <div class="product-info">
-            <div class="product-name">${prod.name}</div>
-            <div class="price-row">
-              <p class="current-price">${prod.price.toLocaleString()}đ</p>
-              <p class="old-price">${prod.oldPrice.toLocaleString()}đ</p>
-            </div>
-            <div class="rating">
-              <div class="cart-icon"><i class="fa-solid fa-cart-arrow-down" data-id="${prod.id}"></i></div>
-              <div class="star-gap">
-                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          <div class="product-hover-layout">
+            <div class="product-left">
+              <div class="design-gallery" id="${sliderId}">
+                <div class="pic-track">
+                  ${productImages.map(img => `<div class="pic"><img src="${img}" alt="${prod.name}"></div>`).join('')}
+                </div>
+                <button class="prev" onclick="changeSlide(-1, '${sliderId}')">&#10094;</button>
+                <button class="next" onclick="changeSlide(1, '${sliderId}')">&#10095;</button>
+              </div>
+              <div class="product-info">
+                <div class="product-name">${prod.name}</div>
+                <div class="price-row">
+                  <p class="current-price">${prod.price.toLocaleString()}đ</p>
+                  <p class="old-price">${prod.oldPrice.toLocaleString()}đ</p>
+                </div>
+                <div class="rating">
+                  <div class="cart-icon"><i class="fa-solid fa-cart-arrow-down" data-id="${prod.id}"></i></div>
+                  <div class="star-gap">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                  </div>
+                </div>
               </div>
             </div>
+            ${sizeImage ? `<div class="size-image-container"><img src="${sizeImage}" alt="Bảng size" class="size-table-img"></div>` : ''}
           </div>
         </div>
       `;
       container.insertAdjacentHTML('beforeend', html);
     });
-    // Khởi tạo lại slider cho các sản phẩm mới
     initSliders();
-    // Thêm sự kiện cho nút giỏ hàng
     document.querySelectorAll('.cart-icon i').forEach(icon => {
       icon.addEventListener('click', (e) => {
         const id = parseInt(e.currentTarget.dataset.id);
         alert(`Đã thêm sản phẩm ID ${id} vào giỏ hàng (tạm thời)`);
-        // Có thể gọi API hoặc lưu vào localStorage ở đây
       });
     });
-    // Khởi tạo lại star rating cho các sản phẩm mới
     initStars();
   }
   renderProducts();
@@ -349,7 +358,6 @@ document.addEventListener('DOMContentLoaded', function() {
       showPaymentModal();
     });
   }
-
   function showPaymentModal() {
     let modal = document.getElementById('payment-modal');
     if (!modal) {
@@ -370,7 +378,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // ========== 11. SEARCH DEMO (đơn giản) ==========
+  // ========== 11. SEARCH ==========
   const searchInput = document.getElementById('searchInput');
   const searchResultsDiv = document.getElementById('searchResults');
   if (searchInput && searchResultsDiv) {
@@ -385,9 +393,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // ========== 12. XỬ LÝ ĐĂNG NHẬP (localStorage demo) ==========
-  // Các hàm này dùng nếu bạn có form đăng ký/đăng nhập riêng
-  // Ở đây không cần nhưng giữ để tham khảo
+  // ========== 12. XỬ LÝ ĐĂNG NHẬP ==========
   const registerForm = document.getElementById('registerForm');
   const loginForm = document.getElementById('loginForm');
   if (registerForm) {
@@ -415,4 +421,4 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-}); // Kết thúc DOMContentLoaded
+});

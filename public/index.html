@@ -61,6 +61,9 @@
   </div>
 
   <main>
+
+
+                   <!-- Best Sellers -->
     <section class="hero">
       <h4>Khám phá các thiết kế của Addikt</h4>
       <h2>Best seller</h2>
@@ -69,47 +72,85 @@
     <section class="categories">
       <img src="img/vest-6x1.jpg" alt="Vest">
       <img src="img/Flared-bl.jpg" alt="Flared">
-      <img src="img/Addikt White Gallant Shirt1.jpg" alt="Sơ mi">
+      <img src="img/Addikt Gallant Shirt1.jpg" alt="Sơ mi">
       <img src="img/coat.jpg" alt="Coat">
       <img src="img/gile.jpg" alt="Gile">
       <img src="img/full-charming.jpg" alt="Charming">
     </section>
 
+
+
+
+                   <!-- Featured Products -->
     <section class="featured">
       <h2>Classic menswear but Rock!</h2>
-      <div class="featured-products">
-        <div class="product-slider-custom">
-          <div class="static-image">
-            <img src="img/somi-hoa2.jpg" alt="Somi Hoa 2">
-          </div>
-          <div class="slider-area" id="slider1">
-            <div class="slider-track">
-              <div class="slide"><img src="img/somi-hoa.jpg" alt="Slide 1"></div>
-              <div class="slide"><img src="img/somi-hoa3.jpg" alt="Slide 2"></div>
-              <div class="slide"><img src="img/somi-hoa4.jpg" alt="Slide 3"></div>
+
+      <div class="featured-vertical-list">
+        <!-- SẢN PHẨM 1 -->
+        <div class="product-row">
+          <div class="product-images-container">
+            <!-- Ảnh tĩnh bên trái -->
+            <div class="static-image">
+              <img src="img/somi-hoa2.jpg" alt="Somi Hoa 2">
+              <div class="static-overlay">
+                <div class="overlay-info">
+                  <h4 class="overlay-name">Áo sơ mi Hoa nam Addikt lá cổ Button Down </h4>
+                  <p class="overlay-price">400.000đ</p>
+                </div>
+              </div>
             </div>
-            <button class="prev" onclick="changeSlide(-1, 'slider1')">&#10094;</button>
-            <button class="next" onclick="changeSlide(1, 'slider1')">&#10095;</button>
+            <!-- Slider bên phải -->
+            <div class="slider-area" id="featuredSlider1">
+              <div class="slider-track">
+                <div class="slide"><img src="img/somi-hoa.jpg" alt="Slide 1"></div>
+                <div class="slide"><img src="img/somi-hoa3.jpg" alt="Slide 2"></div>
+                <div class="slide"><img src="img/somi-hoa4.jpg" alt="Slide 3"></div>
+              </div>
+              <button class="prev" onclick="changeSlide(-1, 'featuredSlider1')">&#10094;</button>
+              <button class="next" onclick="changeSlide(1, 'featuredSlider1')">&#10095;</button>
+            </div>
+            <!-- Nút giỏ hàng chung cho cả sản phẩm -->
+            <button class="cart-icon-top"><i class="fa-solid fa-cart-plus"></i></button>
           </div>
         </div>
-        <div class="product-slider-custom">
-          <div class="slider-area" id="slider2">
-            <div class="slider-track">
-              <div class="slide"><img src="img/Pinstripe suit2.jpg" alt="Slide 1"></div>
-              <div class="slide"><img src="img/Pinstripe suit4.jpg" alt="Slide 2"></div>
-              <div class="slide"><img src="img/Pinstripe suit3.jpg" alt="Slide 3"></div>
+
+        <!-- SẢN PHẨM 2 -->
+        <div class="product-row">
+          <div class="product-images-container">
+            <div class="static-image">
+              <img src="img/Pinstripe suit1.jpg" alt="Pinstripe Suit">
+              <div class="static-overlay">
+                <div class="overlay-info">
+                  <h4 class="overlay-name">Blazer Sọc Nam Pinstripe Double Breasted</h4>
+                  <p class="overlay-price">1.899.000đ</p>
+                </div>
+              </div>
             </div>
-            <button class="prev" onclick="changeSlide(-1, 'slider2')">&#10094;</button>
-            <button class="next" onclick="changeSlide(1, 'slider2')">&#10095;</button>
-          </div>
-          <div class="static-image">
-            <img src="img/Pinstripe suit1.jpg" alt="Pinstripe suit">
+            <div class="slider-area" id="featuredSlider2">
+              <div class="slider-track">
+                <div class="slide"><img src="img/Pinstripe suit2.jpg" alt="Slide 1"></div>
+                <div class="slide"><img src="img/Pinstripe suit4.jpg" alt="Slide 2"></div>
+                <div class="slide"><img src="img/Pinstripe suit3.jpg" alt="Slide 3"></div>
+              </div>
+              <button class="prev" onclick="changeSlide(-1, 'featuredSlider2')">&#10094;</button>
+              <button class="next" onclick="changeSlide(1, 'featuredSlider2')">&#10095;</button>
+            </div>
+            <button class="cart-icon-top"><i class="fa-solid fa-cart-plus"></i></button>
           </div>
         </div>
+
+        <!-- SẢN PHẨM 3 (Thêm nếu cần) -->
+        <!-- 
+        <div class="product-row">...</div>
+        -->
       </div>
-      <button class="btn-showmore">SHOW MORE</button>
+
+      <button class="btn-showmore" onclick="window.location.href='products.html'">SHOW MORE</button>
     </section>
 
+
+
+                    <!-- New Designs -->
     <section class="new-designs">
       <h2>Đáng để trải nghiệm</h2>
       <p>Các thiết kế mới ra mắt</p>
@@ -118,6 +159,9 @@
       </div>
     </section>
 
+
+
+                    <!-- Fashion Inspiration -->
     <div class="fashion-inspiration">
       <h2>Cảm hứng thời trang</h2>
       <p>Khám phá phong cách và xu hướng mới nhất từ Addikt</p>

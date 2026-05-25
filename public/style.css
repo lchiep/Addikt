@@ -322,43 +322,97 @@ main {
   .categories img { width: calc(50% - 12px); }
 }
 
-/* FEATURED */
+/* ========== FEATURED - Dạng hàng dọc, ảnh tĩnh + slider, hover overlay ========== */
 .featured {
   text-align: center;
-  padding: 20px;
+  padding: 40px 20px;
 }
+
 .featured h2 {
   font-size: 48px;
   font-style: italic;
   color: #ffa624;
-  margin: 30px 0;
+  margin-bottom: 50px;
 }
-.featured-products {
+
+.featured-vertical-list {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.product-row {
+  width: 100%;
+}
+
+.product-images-container {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 30px;
-}
-.product-slider-custom {
-  display: flex;
-  flex-wrap: wrap;
-  width: 700px;
-  max-width: 100%;
-  background: rgba(0,0,0,0.4);
+  background: rgba(0, 0, 0, 0.4);
   backdrop-filter: blur(8px);
   border-radius: 32px;
   overflow: hidden;
-  border: 1px solid rgba(255,200,100,0.3);
+  border: 1px solid rgba(255, 200, 100, 0.3);
+  transition: all 0.3s ease;
 }
-.static-image, .slider-area {
+
+.product-images-container:hover {
+  border-color: #ffa624;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Ảnh tĩnh và slider mỗi bên chiếm 50% */
+.static-image,
+.slider-area {
   flex: 1;
-  min-width: 200px;
+  min-width: 250px;
+  position: relative;
+  overflow: hidden;
 }
-.static-image img, .slider-track .slide img {
+
+/* Ảnh tĩnh */
+.static-image img {
   width: 100%;
   height: auto;
   display: block;
+  transition: transform 0.3s ease;
 }
+.static-image:hover img {
+  transform: scale(1.02);
+}
+
+/* Overlay cho ảnh tĩnh (hiện tên, giá khi hover) */
+.static-image .static-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+  padding: 20px 15px 15px;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+  text-align: left;
+}
+.static-image:hover .static-overlay {
+  transform: translateY(0);
+}
+.static-overlay .overlay-info {
+  color: white;
+}
+.static-overlay .overlay-name {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.static-overlay .overlay-price {
+  font-size: 0.9rem;
+  color: #ffcf70;
+}
+
+/* Slider - giữ nguyên cấu trúc cũ */
 .slider-area {
   position: relative;
   overflow: hidden;
@@ -369,6 +423,11 @@ main {
 }
 .slide {
   min-width: 100%;
+}
+.slide img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 .slider-area button {
   position: absolute;
@@ -383,6 +442,7 @@ main {
   width: 40px;
   font-size: 20px;
   transition: 0.2s;
+  z-index: 2;
 }
 .slider-area button:hover {
   background: #ffa624;
@@ -390,16 +450,44 @@ main {
 }
 .prev { left: 10px; }
 .next { right: 10px; }
+
+/* Nút giỏ hàng góc trên bên phải của toàn bộ sản phẩm */
+.cart-icon-top {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(0, 0, 0, 0.6);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffcf70;
+  font-size: 1.3rem;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.2s;
+}
+.cart-icon-top:hover {
+  background: #ffa624;
+  color: #000;
+  transform: scale(1.05);
+}
+
+/* Nút SHOW MORE */
 .btn-showmore {
-  background: rgba(255,166,36,0.2);
+  background: rgba(255, 166, 36, 0.2);
   border: 1px solid #ffa624;
   color: #ffcf70;
   padding: 10px 30px;
   border-radius: 40px;
   font-size: 18px;
   cursor: pointer;
-  margin: 30px 0;
+  margin: 50px auto 30px;
   transition: 0.2s;
+  display: inline-block;
 }
 .btn-showmore:hover {
   background: #ffa624;
@@ -407,6 +495,21 @@ main {
   transform: scale(1.02);
 }
 
+/* Responsive: trên mobile xếp dọc */
+@media (max-width: 768px) {
+  .product-images-container {
+    flex-direction: column;
+  }
+  .cart-icon-top {
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+}
+
+/* ========== NEW DESIGNS ========== */
 /* ========== NEW DESIGNS ========== */
 .new-designs {
   margin: 50px 0;
@@ -426,61 +529,77 @@ main {
 .Run_right_to_left {
   display: flex;
   overflow-x: auto;
-  gap: 24px;
+  gap: 28px;
   padding: 20px 30px;
   scroll-behavior: smooth;
   cursor: grab;
-  /* Cho phép cuộn ngang, không xuống dòng */
-  flex-wrap: nowrap;
-  /* Đảm bảo chiều rộng container đủ để chứa tất cả item */
   width: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: #ffa624 rgba(255, 200, 100, 0.2);
+}
+.Run_right_to_left::-webkit-scrollbar {
+  height: 6px;
+}
+.Run_right_to_left::-webkit-scrollbar-track {
+  background: rgba(255, 200, 100, 0.2);
+  border-radius: 10px;
+}
+.Run_right_to_left::-webkit-scrollbar-thumb {
+  background: #ffa624;
+  border-radius: 10px;
 }
 .Run_right_to_left.dragging {
   cursor: grabbing;
   user-select: none;
 }
 
-/* Thanh cuộn tùy chỉnh - mảnh, màu đậm */
-.Run_right_to_left::-webkit-scrollbar {
-  height: 6px;
-}
-.Run_right_to_left::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
-}
-.Run_right_to_left::-webkit-scrollbar-thumb {
-  background: rgba(255, 166, 36, 0.7);
-  border-radius: 10px;
-}
-.Run_right_to_left::-webkit-scrollbar-thumb:hover {
-  background: #ffa624;
-}
-
-/* Mỗi card sản phẩm có chiều rộng cố định 280px, không co giãn */
+/* Card sản phẩm - mặc định rộng 360px, cao theo tỷ lệ 3:4 của slider */
 .pic_info {
-  flex: 0 0 280px;
+  flex: 0 0 360px;
   background: rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(12px);
   border-radius: 28px;
   overflow: hidden;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: flex 0.3s ease-in-out, transform 0.2s, box-shadow 0.2s;
   border: 1px solid rgba(255, 200, 100, 0.3);
   display: flex;
   flex-direction: column;
 }
+
+/* Khi hover: mở rộng chiều ngang (đủ để chứa slider + ảnh size cạnh nhau) */
 .pic_info:hover {
+  flex: 0 0 760px;   /* 360px (slider) + 360px (ảnh size) + 40px padding/gap */
   transform: translateY(-6px);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
   border-color: #ffa624;
+  z-index: 10;
 }
 
-/* Vùng ảnh tỷ lệ 3:4 */
+/* Bố cục bên trong card: mặc định là cột, khi hover chuyển thành hàng (2 cột) */
+.pic_info .product-hover-layout {
+  display: flex;
+  flex-direction: column;
+}
+.pic_info:hover .product-hover-layout {
+  flex-direction: row;
+  gap: 20px;
+  padding: 0;
+}
+
+/* Phần bên trái (slider + thông tin) chiếm 1 cột */
+.pic_info .product-left {
+  flex: 1;
+  min-width: 0; /* tránh tràn */
+}
+
+/* Slider giữ tỷ lệ 3:4 */
 .design-gallery {
   position: relative;
   width: 100%;
   aspect-ratio: 3 / 4;
   overflow: hidden;
   background: #000;
+  border-radius: 24px 24px 0 0;
 }
 .pic-track {
   display: flex;
@@ -498,12 +617,12 @@ main {
   display: block;
 }
 
-/* Nút chuyển ảnh */
+/* Nút điều khiển slider */
 .design-gallery button {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(0,0,0,0.5);
   color: white;
   border: none;
   font-size: 1.4rem;
@@ -532,7 +651,7 @@ main {
   text-align: left;
 }
 .product-name {
-  font-size: 1rem;
+  font-size: 1.1rem;
   font-weight: 600;
   color: #ffcf70;
   margin-bottom: 8px;
@@ -547,14 +666,14 @@ main {
   margin: 8px 0;
 }
 .current-price {
-  color: #fff;
+  color: #ffffff;
   font-weight: bold;
-  font-size: 1.1rem;
+  font-size: 1.2rem;
 }
 .old-price {
-  color: #bf0101;
+  color: #ff6b6b;
   text-decoration: line-through;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
 }
 .rating {
   display: flex;
@@ -570,12 +689,6 @@ main {
   color: #ffc107;
   font-size: 0.9rem;
   cursor: pointer;
-  transition: 0.1s;
-}
-.star-gap i.active,
-.star-gap i:hover {
-  color: #ffa624;
-  text-shadow: 0 0 3px #ffa624;
 }
 .cart-icon {
   background: rgba(255, 255, 255, 0.1);
@@ -598,16 +711,45 @@ main {
   color: #000;
 }
 
-/* Responsive: nếu màn hình nhỏ, vẫn giữ cuộn ngang */
-@media (max-width: 768px) {
-  .Run_right_to_left {
-    padding: 20px 15px;
-    gap: 16px;
+/* Ảnh bảng size - mặc định ẩn, khi hover card mới hiện (ở cột phải) */
+.size-image-container {
+  display: none;
+  flex: 1;
+  border-radius: 24px;
+  overflow: auto;
+  background: rgba(0,0,0,0.5);
+  padding: 12px;
+  align-self: stretch;
+}
+.size-table-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+}
+
+/* Khi hover card, hiện ảnh size */
+.pic_info:hover .size-image-container {
+  display: block;
+}
+
+/* Responsive: trên màn hình nhỏ, không mở rộng, vẫn giữ 1 cột */
+@media (max-width: 900px) {
+  .pic_info:hover {
+    flex: 0 0 360px;
   }
-  .pic_info {
-    flex: 0 0 260px;
+  .pic_info:hover .product-hover-layout {
+    flex-direction: column;
+  }
+  .pic_info:hover .size-image-container {
+    display: none;
+  }
+  .size-image-container {
+    display: none !important;
   }
 }
+
+
 
 /* ========== INSPIRATION ========== */
 .fashion-inspiration {
@@ -624,15 +766,18 @@ main {
   color: #ffcf70;
   margin-bottom: 30px;
 }
+
 .inspiration-gallery {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 25px;
+  gap: 30px;  
+  margin-top: 30px;
 }
+
 .inspiration-gallery img {
   width: 100%;
-  max-width: 260px;
+  max-width: 320px;   
   aspect-ratio: 3 / 4;
   object-fit: cover;
   border-radius: 28px;
@@ -640,6 +785,7 @@ main {
   transition: all 0.3s;
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
 }
+
 .inspiration-gallery img:hover {
   transform: scale(1.02);
   border-color: #ffa624;
